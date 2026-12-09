@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Literata Variable";
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("../node_modules/@fontsource-variable/literata/files/literata-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Fraunces Variable";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Fraunces Variable";
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --paper: #f3eee4;
+  --paper-raised: #fbf7ef;
+  --desk: #e6dfd1;
+  --ink: #2c261f;
+  --ink-soft: #5c564c;
+  --rule: #ddd4c4;
+  --margin: #b55248;
+  --survival: #3f5c3c;
+  --optional: #9a5736;
+  --culture: #3a4d6b;
+  --extra: #7d6230;
+  --danger: #8d3d32;
+  --warn: #8a5a12;
+  --wash: color-mix(in srgb, var(--ink) 6%, var(--paper));
+  color-scheme: light;
+}
+
+.dark {
+  --paper: #171410;
+  --paper-raised: #221e19;
+  --desk: #100e0c;
+  --ink: #f3eadc;
+  --ink-soft: #cbbfae;
+  --rule: #3d362e;
+  --margin: #e09a90;
+  --survival: #b7d0ae;
+  --optional: #f0b496;
+  --culture: #c5d2e6;
+  --extra: #e4cb90;
+  --danger: #f0b2a8;
+  --warn: #e4cb90;
+  --wash: color-mix(in srgb, var(--ink) 8%, var(--paper));
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: "Literata Variable", "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+  --font-serif: "Fraunces Variable", "Iowan Old Style", Palatino, Georgia, serif;
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-desk: var(--desk);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-rule: var(--rule);
+  --color-margin: var(--margin);
+  --color-survival: var(--survival);
+  --color-optional: var(--optional);
+  --color-culture: var(--culture);
+  --color-extra: var(--extra);
+  --color-danger: var(--danger);
+  --color-warn: var(--warn);
+  --color-wash: var(--wash);
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--desk);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer base {
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+}
+
+button,
+a,
+input,
+select,
+textarea,
+label {
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+::placeholder {
+  color: var(--ink-soft);
+  opacity: 0.8;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--margin) 35%, transparent);
+}
+
+.skip-link {
+  position: absolute;
+  left: 0.75rem;
+  top: 0.75rem;
+  z-index: 60;
+  transform: translateY(-200%);
+  border-radius: 999px;
+  background: var(--paper-raised);
+  padding: 0.5rem 0.9rem;
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
