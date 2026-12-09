@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="theme-color" content="#f3eee4" />
+    <meta name="description" content="Offline kakeibo journal for cash spending. Data stays on this device." />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Kakeibo" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Kakeibo</title>
+    <link rel="icon" href="/kakeibo/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/kakeibo/icons/icon-192.png" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("kakeibo-theme");
+          var dark = stored === "dark" || (stored !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+          var root = document.documentElement;
+          if (dark) root.classList.add("dark");
+          root.style.colorScheme = dark ? "dark" : "light";
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", dark ? "#171410" : "#f3eee4");
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="/kakeibo/assets/index-B-otvyPW.js"></script>
+    <link rel="stylesheet" crossorigin href="/kakeibo/assets/index-CSBbLndY.css">
+  <link rel="manifest" href="/kakeibo/manifest.webmanifest"></head>
+  <body>
+    <div id="root"></div>
+    <noscript>Kakeibo needs JavaScript. After the first visit it still opens with no network.</noscript>
+  </body>
+</html>
